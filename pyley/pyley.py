@@ -17,57 +17,27 @@ class CayleyClient(object):
 
 
     def add_query_limit(self, limit):
-        if isinstance(limit, int):
-            self.url = self.url + '?limit=' + str(limit)
-        else:
-            raise Exception("Invalid parameter for adding query limit, should be integer.")
+        pass
 
 
     def Send(self, query):
-        if isinstance(query, str):
-            r = requests.post(self.url, data=query.encode('utf-8'))
-            return CayleyResponse(r, r.json())
-        elif isinstance(query, _GizmoQuery):
-            r = requests.post(self.url, data=str(query).encode('utf-8'))
-            return CayleyResponse(r, r.json())
-        else:
-            raise Exception("Invalid query parameter in Send")
+        pass
 
 
     def AddQuad(self, subject, predicate, object_, label=None):
-        return self.AddQuads([(subject, predicate, object_, label)])
+        pass
 
 
     def AddQuads(self, quads):
-        quads = [
-            {
-                "subject": q[0],
-                "predicate": q[1],
-                "object": q[2],
-                "label": None if len(q) < 4 else q[3]
-            }
-            for q in quads
-        ]
-        r = requests.post(self.write_url, json=quads)
-        return CayleyResponse(r, r.json())
+        pass
 
 
     def DeleteQuad(self, subject, predicate, object_, label=None):
-        return self.DeleteQuads([(subject, predicate, object_, label)])
+        pass
         
 
     def DeleteQuads(self, quads):
-        quads = [
-            {
-                "subject": q[0],
-                "predicate": q[1],
-                "object": q[2],
-                "label": None if len(q) < 4 else q[3]
-            }
-            for q in quads
-        ]
-        r = requests.post(self.delete_url, json=quads)
-        return CayleyResponse(r, r.json())
+        pass
 
 
 class _GizmoQuery(object):
@@ -82,47 +52,36 @@ class _GizmoQuery(object):
 
 
     def _put(self, token, *parameters):
-        q = _QueryDefinition(token, *parameters)
-        self.queryDeclarations.append(q)
+        pass
 
 
 class GraphObject(object):
     def V(self):
-        return _Vertex("g.V()")
+        pass
 
 
     def V(self, *node_ids):
-        builder = []
-        l = len(node_ids)
-        for index, node_id in enumerate(node_ids):
-            if index == l - 1:
-                builder.append(u"'{0:s}'".format(node_id))
-            else:
-                builder.append(u"'{0:s}',".format(node_id))
-
-        return _Vertex(u"g.V({0:s})".format("".join(builder)))
+        pass
 
 
     def M(self):
-        return _Morphism("g.Morphism()")
+        pass
 
 
     def Vertex(self):
-        return self.V()
+        pass
     
 
     def Vertex(self, *node_ids):
-        if len(node_ids) == 0:
-            return self.V()
-        return self.V(*node_ids)
+        pass
 
 
     def Morphism(self):
-        return self.M()
+        pass
 
 
     def Emit(self, data):
-        return "g.Emit({0:s})".format(json.dumps(data, default=lambda o: o.__dict__, sort_keys=True))
+        pass
 
 
 class _Path(_GizmoQuery):
@@ -133,124 +92,76 @@ class _Path(_GizmoQuery):
 
 
     def Out(self, predicate=None, tags=None):
-        self._bounds("Out", predicate, tags)
-        return self
+        pass
 
 
     def In(self, predicate=None, tags=None):
-        self._bounds("In", predicate, tags)
-        return self
+        pass
 
 
     def Both(self, predicate=None, tags=None):
-        self._bounds("Both", predicate, tags)
-        return self
+        pass
 
 
     def _bounds(self, method, predicate=None, tags=None):
-        if predicate is None and tags is None:
-            self._put("%s()", method)
-        elif tags is None:
-            self._put("%s(%s)", method, self._format_input_bounds(predicate))
-        else:
-            self._put(
-                "%s(%s, %s)",
-                method,
-                self._format_input_bounds(predicate),
-                self._format_input_bounds(tags)
-            )
-        return self
+        pass
 
 
     def _format_input_bounds(self, value):
-        if type(value) is dict:
-            return json.dumps(value)
-
-        if type(value) is str:
-            return "'%s'" % value
-
-        if value is None:
-            return 'null'
-
-        return value
+        pass
 
 
     def Is(self, *nodes):
-        self._put("Is('%s')", "', '".join(nodes))
-        return self
+        pass
 
 
     def Has(self, predicate, object):
-        self._put("Has('%s', '%s')", predicate, object)
-        return self
+        pass
 
 
     def HasR(self, predicate, object):
-        self._put("Has('%s', '%s')", object, predicate)
-        return self
+        pass
 
 
     def Tag(self, *tags):
-        self._put("Tag(%s)", json.dumps(tags))
-
-        return self
+        pass
 
     def Back(self, tag):
-        self._put("Back('%s')", tag)
-        return self
+        pass
 
 
     def Save(self, predicate, tag):
-        self._put("Save('%s', '%s')", predicate, tag)
-        return self
+        pass
 
 
     def Intersect(self, query):
-        if not isinstance(query, _Vertex) and type(query) is not str:
-            raise Exception("Invalid parameter in intersect query")
-
-        self._put("Intersect(%s)", query)
-        return self
+        pass
 
 
     def Union(self, query):
-        if not isinstance(query, _Vertex) and type(query) is not str:
-            raise Exception("Invalid parameter in union query")
-
-        self._put("Union(%s)", query)
-        return self
+        pass
 
 
     def Follow(self, query):
-        if not isinstance(query, _Morphism) and type(query) is not str:
-            raise Exception("Invalid parameter in follow query")
-
-        self._put("Follow(%s)", query)
-        return self
+        pass
 
 
     def FollowR(self, query):
-        if not isinstance(query, _Morphism) and type(query) is not str:
-            raise Exception("Invalid parameter in followr query")
-
-        self._put("FollowR(%s)", query)
-        return self
+        pass
 
 
     def build(self):
-        return str(self)
+        pass
 
 
 class _Vertex(_Path):
 
     def All(self):
-        self._put("All()")
-        return self
+        pass
 
 
     def GetLimit(self, limit):
-        self._put("GetLimit(%d)", limit)
-        return self
+        pass
 
 
 class _Morphism(_Path):
